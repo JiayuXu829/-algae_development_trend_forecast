@@ -136,3 +136,8 @@ exps
 
 # snakemake logs
 .snakemake
+
+dataset/
+
+checkpoints/
+

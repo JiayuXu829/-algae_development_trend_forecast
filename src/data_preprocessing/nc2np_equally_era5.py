@@ -21,7 +21,7 @@ def nc2np(path, variables, years, save_dir, partition, num_shards_per_year):
         normalize_mean = {}
         normalize_std = {}
     climatology = {}
-
+    # import pdb;pdb.set_trace()
     constants = xr.open_mfdataset(os.path.join(path, "constants.nc"), combine="by_coords", parallel=True)
     constant_fields = ["land_sea_mask", "orography", "lattitude"]
     constant_values = {}
@@ -43,6 +43,7 @@ def nc2np(path, variables, years, save_dir, partition, num_shards_per_year):
         # non-constant fields
         for var in variables:
             ps = glob.glob(os.path.join(path, var, f"*{year}*.nc"))
+            # import pdb;pdb.set_trace()
             ds = xr.open_mfdataset(ps, combine="by_coords", parallel=True)  # dataset for a single variable
             code = NAME_TO_VAR[var]
 
@@ -145,14 +146,14 @@ def nc2np(path, variables, years, save_dir, partition, num_shards_per_year):
         "2m_temperature",
         "10m_u_component_of_wind",
         "10m_v_component_of_wind",
-        "toa_incident_solar_radiation",
-        "total_precipitation",
-        "geopotential",
-        "u_component_of_wind",
-        "v_component_of_wind",
-        "temperature",
-        "relative_humidity",
-        "specific_humidity",
+        # "toa_incident_solar_radiation",
+        # "total_precipitation",
+        # "geopotential",
+        # "u_component_of_wind",
+        # "v_component_of_wind",
+        # "temperature",
+        # "relative_humidity",
+        # "specific_humidity",
     ],
 )
 @click.option("--start_train_year", type=int, default=1979)
